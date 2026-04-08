@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36518.9 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "JobTracker", "JobTracker\JobTracker.fsproj", "{D22EB96D-DC47-4599-A191-42EAFE07FD92}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D22EB96D-DC47-4599-A191-42EAFE07FD92}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D22EB96D-DC47-4599-A191-42EAFE07FD92}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D22EB96D-DC47-4599-A191-42EAFE07FD92}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D22EB96D-DC47-4599-A191-42EAFE07FD92}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {C0581C83-62AE-4013-BF2A-C26C58326E7D}
+	EndGlobalSection
+EndGlobal

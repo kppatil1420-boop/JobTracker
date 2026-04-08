@@ -1,0 +1,188 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Tracker</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        input, select, button {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        table {
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+
+        button {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Job Application Tracker</h2>
+
+    <input type="text" id="company" placeholder="Company Name">
+    <input type="text" id="role" placeholder="Role">
+
+    <select id="status">
+        <option>Applied</option>
+        <option>Interview</option>
+        <option>Selected</option>
+        <option>Rejected</option>
+    </select>
+
+    <button onclick="addJob()">Add Job</button>
+
+    <br><br>
+
+    <!-- 🔍 SEARCH -->
+    <input type="text" id="search" placeholder="Search Company..." onkeyup="searchJobs()">
+
+    <br><br>
+
+    <!-- 🔘 FILTER BUTTONS -->
+    <button onclick="filterJobs('All')">All</button>
+    <button onclick="filterJobs('Applied')">Applied</button>
+    <button onclick="filterJobs('Interview')">Interview</button>
+    <button onclick="filterJobs('Selected')">Selected</button>
+    <button onclick="filterJobs('Rejected')">Rejected</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Company</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="jobList"></tbody>
+    </table>
+
+    <script>
+        let jobs = [];
+
+        try {
+            jobs = JSON.parse(localStorage.getItem("jobs")) || [];
+        } catch (e) {
+            jobs = [];
+        }
+
+        function addJob() {
+            let company = document.getElementById("company").value;
+            let role = document.getElementById("role").value;
+            let status = document.getElementById("status").value;
+
+            if (company === "" || role === "") {
+                alert("Fill all fields");
+                return;
+            }
+
+            jobs.push({ company, role, status });
+            saveAndDisplay();
+
+            document.getElementById("company").value = "";
+            document.getElementById("role").value = "";
+        }
+
+        function saveAndDisplay() {
+            localStorage.setItem("jobs", JSON.stringify(jobs));
+            displayJobs();
+        }
+
+        function displayJobs() {
+            let list = document.getElementById("jobList");
+            list.innerHTML = "";
+
+            jobs.forEach((job, index) => {
+                list.innerHTML += `
+                    <tr>
+                        <td>${job.company}</td>
+                        <td>${job.role}</td>
+                        <td>${job.status}</td>
+                        <td><button onclick="deleteJob(${index})">Delete</button></td>
+                    </tr>
+                    `;
+            });
+        }
+
+        function deleteJob(index) {
+            jobs.splice(index, 1);
+            saveAndDisplay();
+        }
+
+        // 🔍 SEARCH FUNCTION
+        function searchJobs() {
+            let text = document.getElementById("search").value.toLowerCase();
+
+            let filtered = jobs.filter(job =>
+                job.company.toLowerCase().includes(text)
+            );
+
+            displayFilteredJobs(filtered);
+        }
+
+        // 🔘 FILTER FUNCTION
+        function filterJobs(status) {
+            if (status === "All") {
+                displayJobs();
+                return;
+            }
+
+            let filtered = jobs.filter(job => job.status === status);
+            displayFilteredJobs(filtered);
+        }
+
+        function displayFilteredJobs(filteredJobs) {
+            let list = document.getElementById("jobList");
+            list.innerHTML = "";
+
+            filteredJobs.forEach((job, index) => {
+                list.innerHTML += `
+                    <tr>
+                        <td>${job.company}</td>
+                        <td>${job.role}</td>
+                      <td style="color:${job.status === 'Selected' ? 'green' :
+                        job.status === 'Rejected' ? 'red' :
+                            job.status === 'Interview' ? 'orange' :
+                                'blue'
+                    }">
+                            ${job.status}
+                            </td>
+                        <td><button onclick="deleteJob(${index})">Delete</button></td>
+                    </tr>
+                    `;
+            });
+        }
+
+        displayJobs();
+    </script>
+
+</body>
+</html>
